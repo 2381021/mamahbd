@@ -1,0 +1,257 @@
+/* src/App.css */
+
+/* --- Global Styles & Layout --- */
+
+body {
+  margin: 0;
+  /* Use a more rounded, cute font family if available, otherwise fallback */
+  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', 'Arial', sans-serif;
+  background: #ffe3e3; 
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  animation: backgroundFade 15s infinite alternate; 
+}
+
+@keyframes backgroundFade {
+    0% { background: #ffe3e3; }
+    100% { background: #fff0f5; }
+}
+
+.app-main-container {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 1200px; 
+  width: 100%;
+}
+
+/* --- Welcome Screen & DRAMATIC TRANSITION --- */
+
+.welcome-screen {
+  background: white;
+  padding: 60px;
+  border-radius: 30px; /* Increased border-radius for cuter, rounded corners */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); 
+  animation: fadeInDown 1s ease-out;
+  position: relative; 
+  z-index: 10;
+  transition: transform 1s, opacity 1s, filter 1s; 
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-screen.leaving {
+    animation: zoomOutFade 1s ease-out forwards; 
+}
+
+@keyframes zoomOutFade {
+    0% { transform: scale(1); opacity: 1; filter: blur(0px); }
+    100% { transform: scale(3); opacity: 0; filter: blur(10px); pointer-events: none; }
+}
+
+.welcome-header {
+  color: #d84343; 
+  font-size: 3em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 5px rgba(255, 105, 180, 0.5); 
+}
+
+.start-button {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  background-color: #ff88c2; /* Slightly softer pink for button */
+  color: white;
+  border: none;
+  border-radius: 30px; 
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  animation: pulse 1.5s infinite; 
+}
+
+.start-button:hover {
+  background-color: #d84343;
+  transform: scale(1.05); 
+  box-shadow: 0 0 20px #ff69b4; 
+  animation: none; 
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 136, 194, 0.7); } /* Updated pulse color */
+    70% { box-shadow: 0 0 0 10px rgba(255, 136, 194, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 136, 194, 0); }
+}
+
+/* --- Story Container (Grid) --- */
+
+.story-container {
+  padding: 30px 20px; 
+  animation: fadeIn 1s ease-out 0.5s forwards; 
+  opacity: 0; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.story-header {
+  font-size: 2.5em;
+  color: #d84343;
+  margin-bottom: 40px;
+  animation: tracking-in-expand 1s cubic-bezier(0.215, 0.610, 0.355, 1.000) both;
+}
+
+@keyframes tracking-in-expand {
+  0% { letter-spacing: -0.5em; opacity: 0; }
+  40% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 40px; 
+  perspective: 1000px;
+}
+
+/* --- Card Flip Mechanism & Hover Effects --- */
+
+.card-scene {
+  height: 400px;
+}
+
+.memory-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s, box-shadow 0.3s; 
+  transform-style: preserve-3d;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); 
+  border-radius: 20px; /* More rounded card corners */
+}
+
+.memory-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transform: translateY(-5px); 
+}
+
+.memory-card.is-flipped {
+  transform: rotateY(180deg);
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5); 
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  border-radius: 20px; /* Match card rounding */
+  padding: 20px;
+  text-align: center;
+}
+
+/* --- Image Styling --- */
+.image-container {
+    width: 100%;
+    height: 60%;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border-radius: 15px; /* Softer image corner radius */
+    border: 3px solid #ff99cc; /* Softer pink border */
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s; 
+}
+
+.memory-card:hover .card-image {
+    transform: scale(1.05); 
+}
+
+.card-face-front {
+  background-color: #fff0f5; 
+  color: #d84343;
+  transition: color 0.3s;
+}
+
+.memory-card:hover .card-title {
+    color: #ff69b4; 
+}
+
+.card-face-back {
+  background-color: #ff88c2; /* Softer back color */
+  color: white;
+  transform: rotateY(180deg);
+  justify-content: center; 
+}
+
+.card-message {
+  font-size: 1.1em;
+  line-height: 1.4;
+  font-weight: bold;
+  opacity: 0; 
+  transition: opacity 0.5s ease-in 0.3s; 
+}
+
+.memory-card.is-flipped .card-message {
+    opacity: 1; 
+}
+
+.story-footer {
+    margin-top: 40px;
+    font-style: italic;
+    color: #666;
+}
+
+/* --- Media Queries for Mobile Responsiveness (CUTER ADJUSTMENTS) --- */
+
+/* Tablet/Medium Screens (2 Columns) */
+@media (max-width: 950px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px; 
+    }
+    .card-scene {
+        height: 350px; 
+    }
+}
+
+/* Phone/Small Screens (1 Column) */
+@media (max-width: 600px) {
+    .app-main-container {
+        padding: 30px 15px; 
+    }
+    .welcome-screen {
+        padding: 30px;
+    }
+    .welcome-header {
+        font-size: 2.2em;
+    }
+    .card-grid {
+        grid-template-columns: 1fr; 
+        gap: 40px; 
+    }
+    .card-scene {
+        height: 380px; /* Slightly reduced height for better fit on small screens */
+    }
+    
+    /* Make text slightly smaller on the smallest screens */
+    .card-title {
+        font-size: 1.3em;
+    }
+    .card-message {
+        font-size: 1em;
+    }
+}
